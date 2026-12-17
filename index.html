@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Grile Logica">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Grile Logica</title>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f5f5f5;
+      color: #222;
+    }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: #4CAF50; color: white;
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    header h1 { font-size: 18px; margin: 0; flex: 1; }
+    header button {
+      background: rgba(255,255,255,0.2); border: none; color: white;
+      font-size: 20px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+    }
+    main { padding: 16px 16px calc(100px + var(--safe-bottom)); max-width: 800px; margin: 0 auto; }
+
+    /* Meniu */
+    .meniu { display: grid; gap: 12px; }
+    .meniu a {
+      display: block; background: white; padding: 18px 20px; border-radius: 12px;
+      text-decoration: none; color: #222; font-weight: 600; font-size: 17px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border-left: 5px solid #4CAF50;
+    }
+    .meniu a:active { background: #eef; }
+
+    /* Quiz (structura ta originală) */
+    .intrebare { background: white; margin-bottom: 15px; padding: 15px 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .intrebare p { font-weight: bold; margin-top: 0; }
+    .optiune { display: block; margin: 6px 0; cursor: pointer; padding: 8px 10px; border-radius: 4px; font-size: 15px; }
+    .optiune:active { background: #eef; }
+    .corect { color: green; font-weight: bold; background: #e6ffe6; }
+    .gresit { color: red; font-weight: bold; background: #ffe6e6; }
+
+    #verificaBtn {
+      display: block; margin: 25px auto; padding: 14px 30px; font-size: 16px;
+      cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 8px;
+      width: 100%; max-width: 400px;
+    }
+    #verificaBtn:active { background: #45a049; }
+    #rezultat { text-align: center; font-size: 20px; font-weight: bold; margin-top: 20px; }
+
+    /* Bara de jos fixă pentru iPhone */
+    #baraJos {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: white; padding: 10px 16px calc(10px + var(--safe-bottom));
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+      display: none; gap: 10px;
+    }
+    #baraJos button {
+      flex: 1; padding: 12px; border: none; border-radius: 8px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    #btnInapoi { background: #e0e0e0; color: #333; }
+    #btnVerifica { background: #4CAF50; color: white; }
+    .ascuns { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <button id="btnMeniu" class="ascuns" onclick="arataMeniu()">←</button>
+    <h1 id="titlu">Grile Legislatie</h1>
+  </header>
+
+  <main>
+    <div id="meniu" class="meniu">
+      <a href="#" onclick="deschideQuiz('lectia1.js');return false;">Structura argumentarii</a>
+      <a href="#" onclick="deschideQuiz('lectia2.js');return false;">Ce este argumentarea?</a>
+      <a href="#" onclick="deschideQuiz('lectia3.js');return false;">Termenii - Clasificare</a>
+      <a href="#" onclick="deschideQuiz('lectia4.js');return false;">Termenii - Definitii</a>
+      <a href="#" onclick="deschideQuiz('lectia5.js');return false;">Intensiunea și extensiunea termenilor</a>
+      <a href="#" onclick="deschideQuiz('lectia6.js');return false;">Termenii - Raporturi logice</a>
+      <a href="#" onclick="deschideQuiz('lectia7.js');return false;">Propozițiile categorice - Definitii & Structura</a>
+    </div>
+
+    <div id="quiz" class="ascuns"></div>
+    <p id="rezultat" class="ascuns"></p>
+  </main>
+
+  <div id="baraJos">
+    <button id="btnInapoi" onclick="arataMeniu()">Meniu</button>
+    <button id="btnVerifica" onclick="verifica()">Verifică</button>
+  </div>
+
+  <script>
+    let intrebari = [];
+    let quizActiv = null;
+
+    // Încarcă un fișier de date și pornește quiz-ul
+    async function deschideQuiz(nume) {
+      try {
+        const mod = await import(`./date/${nume}.js`);
+        intrebari = mod.intrebari;
+        quizActiv = nume;
+        document.getElementById("meniu").classList.add("ascuns");
+        document.getElementById("quiz").classList.remove("ascuns");
+        document.getElementById("rezultat").classList.add("ascuns");
+        document.getElementById("btnMeniu").classList.remove("ascuns");
+        document.getElementById("baraJos").style.display = "flex";
+        document.getElementById("titlu").textContent = mod.titlu || nume;
+        document.getElementById("rezultat").textContent = "";
+        afiseaza();
+        window.scrollTo(0, 0);
+      } catch (e) {
+        alert("Nu am putut încărca quiz-ul: " + e.message);
+      }
+    }
+
+    function arataMeniu() {
+      document.getElementById("meniu").classList.remove("ascuns");
+      document.getElementById("quiz").classList.add("ascuns");
+      document.getElementById("rezultat").classList.add("ascuns");
+      document.getElementById("btnMeniu").classList.add("ascuns");
+      document.getElementById("baraJos").style.display = "none";
+      document.getElementById("titlu").textContent = "Grile Logica";
+      window.scrollTo(0, 0);
+    }
+
+    // ---- Structura ta originală, păstrată ----
+    function afiseaza() {
+      const container = document.getElementById("quiz");
+      container.innerHTML = "";
+      intrebari.forEach((q, i) => {
+        const div = document.createElement("div");
+        div.className = "intrebare";
+        let html = `<p>${i + 1}. ${q.intrebare}</p>`;
+        q.optiuni.forEach((opt, j) => {
+          html += `<label class="optiune">
+            <input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65 + j)}) ${opt}
+          </label>`;
+        });
+        div.innerHTML = html;
+        container.appendChild(div);
+      });
+    }
+
+    function verifica() {
+      let corecte = 0;
+      intrebari.forEach((q, i) => {
+        const selectat = document.querySelector(`input[name="q${i}"]:checked`);
+        const div = document.querySelectorAll(".intrebare")[i];
+        div.querySelectorAll(".optiune").forEach(l => l.classList.remove("corect", "gresit"));
+        if (selectat && parseInt(selectat.value) === q.corect) {
+          corecte++;
+          selectat.parentElement.classList.add("corect");
+        } else {
+          if (selectat) selectat.parentElement.classList.add("gresit");
+          div.querySelectorAll(".optiune")[q.corect].classList.add("corect");
+        }
+      });
+      const rez = document.getElementById("rezultat");
+      rez.classList.remove("ascuns");
+      rez.textContent = `Ai răspuns corect la ${corecte} din ${intrebari.length} întrebări.`;
+      rez.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // Înregistrează service worker-ul pentru offline
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

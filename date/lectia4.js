@@ -1,0 +1,28 @@
+export const titlu = "Termenii - Definitii";
+export const intrebari = [
+      { intrebare: "Ce este un termen?", optiuni: ["Un cuvânt sau un grup de cuvinte prin care se exprimă o noțiune și care se referă la unul sau mai multe obiecte", "Un cuvânt care exprimă o acțiune", "Un cuvânt care exprimă o însușire", "Un cuvânt fără sens"], corect: 0 },
+      { intrebare: "Un termen se referă la:", optiuni: ["Unul sau mai multe obiecte, reale sau ideale", "Doar obiecte reale", "Doar obiecte ideale", "Niciun obiect"], corect: 0 },
+      { intrebare: "Un termen are:", optiuni: ["O anumită expresie lingvistică", "Un anumit conținut sau înțeles", "Se aplică anumitor obiecte, adică are o sferă", "Toate cele de mai sus"], corect: 3 },
+      { intrebare: "Structura unui termen presupune următoarele componente:", optiuni: ["Lingvistică, cognitivă, ontologică", "Lingvistică, semantică, logică", "Fonetică, morfologică, sintactică", "Lexicală, gramaticală, stilistică"], corect: 0 },
+      { intrebare: "Componenta lingvistică a unui termen este:", optiuni: ["Cuvântul sau grupul de cuvinte", "Noțiunea", "Mulțimea de obiecte", "Înțelesul"], corect: 0 },
+      { intrebare: "Componenta cognitivă a unui termen este:", optiuni: ["Noțiunea sau înțelesul termenului", "Cuvântul sau grupul de cuvinte", "Mulțimea de obiecte", "Sunetul"], corect: 0 },
+      { intrebare: "Componenta ontologică a unui termen este:", optiuni: ["Referința sau mulțimea de obiecte, reale sau ideale, desemnate de termen", "Cuvântul sau grupul de cuvinte", "Noțiunea", "Înțelesul"], corect: 0 },
+      { intrebare: "Intensiunea termenului este:", optiuni: ["Noțiunea sau înțelesul termenului (componenta cognitivă)", "Mulțimea de obiecte (componenta ontologică)", "Cuvântul (componenta lingvistică)", "Sunetul"], corect: 0 },
+      { intrebare: "Extensiunea termenului este:", optiuni: ["Referința sau mulțimea de obiecte, reale sau ideale, desemnate de termen (componenta ontologică)", "Noțiunea sau înțelesul termenului (componenta cognitivă)", "Cuvântul (componenta lingvistică)", "Sunetul"], corect: 0 },
+      { intrebare: "Din definiția termenului putem concluziona că:", optiuni: ["Nu orice cuvânt este termen", "Orice cuvânt este termen", "Doar substantivele sunt termeni", "Doar verbele sunt termeni"], corect: 0 },
+      { intrebare: "Cuvintele care sunt invenții lingvistice fără sens (An-Tan-Tiki-Tan, cuvânt din jocurile copiilor):", optiuni: ["Nu sunt termeni", "Sunt termeni", "Sunt termeni doar la plural", "Sunt termeni doar la singular"], corect: 0 },
+      { intrebare: "Cuvintele care capătă sens doar în cadrul unei propoziții (și, dar, un etc.):", optiuni: ["Nu sunt termeni", "Sunt termeni", "Sunt termeni doar la plural", "Sunt termeni doar la singular"], corect: 0 },
+      { intrebare: "Un termen este:", optiuni: ["Unitatea a trei componente: lingvistică, cognitivă, ontologică", "Unitatea a două componente", "Unitatea a patru componente", "Unitatea a cinci componente"], corect: 0 },
+      { intrebare: "Componenta lingvistică a unui termen este:", optiuni: ["Cuvântul sau grupul de cuvinte", "Noțiunea", "Mulțimea de obiecte", "Înțelesul"], corect: 0 },
+      { intrebare: "Componenta cognitivă a unui termen este:", optiuni: ["Noțiunea sau înțelesul termenului (intensiunea)", "Cuvântul sau grupul de cuvinte", "Mulțimea de obiecte", "Sunetul"], corect: 0 },
+      { intrebare: "Componenta ontologică a unui termen este:", optiuni: ["Referința sau mulțimea de obiecte, reale sau ideale, desemnate de termen (extensiunea)", "Cuvântul sau grupul de cuvinte", "Noțiunea", "Înțelesul"], corect: 0 },
+      { intrebare: "Intensiunea termenului este:", optiuni: ["Noțiunea sau înțelesul termenului", "Mulțimea de obiecte", "Cuvântul", "Sunetul"], corect: 0 },
+      { intrebare: "Extensiunea termenului este:", optiuni: ["Referința sau mulțimea de obiecte, reale sau ideale, desemnate de termen", "Noțiunea sau înțelesul termenului", "Cuvântul", "Sunetul"], corect: 0 },
+      { intrebare: "Un termen se referă la:", optiuni: ["Unul sau mai multe obiecte, reale sau ideale", "Doar obiecte reale", "Doar obiecte ideale", "Niciun obiect"], corect: 0 },
+      { intrebare: "Care dintre următoarele NU este un termen?", optiuni: ["An-Tan-Tiki-Tan (invenție lingvistică fără sens)", "Carte", "Om", "Masă"], corect: 0 },
+      { intrebare: "Care dintre următoarele NU este un termen?", optiuni: ["Și (cuvânt care capătă sens doar în propoziție)", "Carte", "Om", "Masă"], corect: 0 },
+      { intrebare: "Structura unui termen presupune:", optiuni: ["Componenta lingvistică, cognitivă, ontologică", "Componenta fonetică, morfologică, sintactică", "Componenta lexicală, gramaticală, stilistică", "Componenta semantică, pragmatică, discursivă"], corect: 0 },
+      { intrebare: "Un termen este:", optiuni: ["Un cuvânt sau un ansamblu de cuvinte care exprimă o noțiune și care se referă la unul sau mai multe obiecte, reale sau ideale", "Un cuvânt fără sens", "Un sunet", "O literă"], corect: 0 },
+      { intrebare: "Intensiunea termenului este:", optiuni: ["Noțiunea sau înțelesul termenului (componenta cognitivă)", "Mulțimea de obiecte (componenta ontologică)", "Cuvântul (componenta lingvistică)", "Sunetul"], corect: 0 },
+      { intrebare: "Extensiunea termenului este:", optiuni: ["Referința sau mulțimea de obiecte, reale sau ideale, desemnate de termen (componenta ontologică)", "Noțiunea sau înțelesul termenului (componenta cognitivă)", "Cuvântul (componenta lingvistică)", "Sunetul"], corect: 0 }
+];
